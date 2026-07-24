@@ -18,6 +18,7 @@
 %\usepackage[light,math]{iwona}
 %\usepackage[thin]{roboto}
 \usepackage{hyperref}
+\usepackage[none]{hyphenat}
 
 % set font default
 \renewcommand*\familydefault{\sfdefault} 	
@@ -37,7 +38,7 @@
 \usepackage[a4paper]{geometry}		
 
 % for example, change the margins to 2 inches all round
-\geometry{top=1.75cm, bottom=-.6cm, left=1.5cm, right=1.5cm} 	
+\geometry{top=1.25cm, bottom=-.6cm, left=0.5cm, right=0.5cm} 	
 
 %use customized header
 \usepackage{fancyhdr}		
@@ -176,6 +177,12 @@
   \end{tabular}
 }
 
+\newcommand{\metarow}[2]{
+  \begin{tabular*}{1\textwidth}{p{1.5cm} p{2cm} p{13.2cm}}
+    & \larrow{bgcol} \textcolor{sectcol}{\textbf{#1}} & #2\\[3pt]
+  \end{tabular*}
+}
+
 %---------------------------------------------------------------------------------------------------
 %	 CV EVENT
 %---------------------------------------------------------------------------------------------------
@@ -186,7 +193,7 @@
 % param 3:	institution
 %
 \newcommand{\cvevent}[3]{
-  \begin{tabular*}{1\textwidth}{p{2.5cm} p{10.5cm} x {4.0cm}}
+  \begin{tabular*}{1\textwidth}{p{3.2cm} p{10.5cm} x {4.0cm}}
     \textcolor{bgcol}{#1} & \textbf{#2} & \vspace{2.5pt}\textcolor{sectcol}{#3}
   \end{tabular*}
   \vspace{-10pt}
@@ -198,7 +205,7 @@
 % param 1:	information describing the event
 %
 \newcommand{\cvdetail}[1]{
-  \begin{tabular*}{1\textwidth}{p{2.5cm} p{14.5cm}}
+  \begin{tabular*}{1\textwidth}{p{1.5cm} p{14.5cm}}
     & \larrow{bgcol}  #1\\ [3pt]
   \end{tabular*}
 }
@@ -235,18 +242,19 @@
 %	SUMMARAY (optional)
 %---------------------------------------------------------------------------------------------------
 \cvsection{Summary}
-Electrical Engineer (M.Sc.) with over 6 years of technical leadership and hands-on hardware engineering experience within specialized technological units (IDF).  Expert at leading complex design review (DR) processes and hardware-software integration. Seeking a role as a Senior Hardware Engineer.
-% Curious and creative spirit. I like to embrace any professional challenge thrown at me and improve myself one step at a time. A hard worker and a team player.
-
+{\raggedright
+  Electrical Engineer (M.Sc.) with 7 years of technical leadership and hands-on hardware engineering experience within specialized technological unit (IDF). Expert at leading hardware design review processes and failure analysis. Seeking a role as a Senior Hardware Engineer.
+}
 %---------------------------------------------------------------------------------------------------
 %	META SECTION
 %---------------------------------------------------------------------------------------------------
 \vspace{5pt}
 
-\metasection{Skills:}{Board design, Linux, ATE, embedded programming, reliability engineering, Python, Verilog, RF} 
-\metasection{Interests:}{Physics, the interface between hardware and software, failure analysis}
+% \metasection{Skills:}{Board design, hardware prototyping, ATE, reliability engineering, Verilog, RF and analog} 
+% \metasection{Interests:}{Electronics, Physics, failure analysis}
 
-
+\metarow{Skills:}{Board design, hardware prototyping, ATE, reliability engineering, Verilog, RF and analog} 
+\metarow{Interests:}{Electronics, Physics, failure analysis}
 
 %===================================================================================================
 %	CV SECTIONS AND EVENTS (MAIN CONTENT)
@@ -257,36 +265,37 @@ Electrical Engineer (M.Sc.) with over 6 years of technical leadership and hands-
 %---------------------------------------------------------------------------------------------------
 \cvsection{Experience}
 
-\cvevent{09/2024 - now}{Tech-lead}{IDF}
-\cvdetail{Lead the hardware architecture and technical design of a complex prototyping platform for a major, high-priority project.}
-\cvdetail{Conduct hands-on development for embedded components, utilizing Verilog for FPGA prototyping and Python/C for hardware test component execution.}
-\cvdetail{Collaborate across multidisciplinary teams to define system specs and bridge the hardware-software interface.}
+\cvevent{09/2024-now}{Tech-lead}{IDF}
+\cvdetail{Led the hardware architecture and technical design of a complex prototyping platform for a major, high-priority project.}
+\cvdetail{Led the tester development process from the board design stage up to the test execution for high-speed protocols}
+\cvdetail{Hands-on experience in preparation and execution of HIL (Hardware-In-a-Loop) testing involving an FPGA and its integration with custom evaluation boards.}
 
-\cvevent{05/2022 - 09/2024}{Component reliability team leader}{IDF}
+\cvevent{05/2022-09/2024}{Component reliability team leader}{IDF}
 \cvdetail{Managed and technically mentored a multidisciplinary team of 10 electrical engineers and hardware technicians.}
-\cvdetail{Oversaw the electrical testing, component qual protocols, and component reliability verification for boards and systems.}
-\cvdetail{Designed and developed dedicated hardware test platforms and evaluation techniques for ICs and passive components.}
+\cvdetail{Oversaw the electrical testing, component qualification protocols and component reliability verification on the IC level.}
+\cvdetail{Designed and developed dedicated hardware test platforms (ATE) and evaluation techniques for ICs and passive components.}
 
 
-\cvevent{'10/19 - '05/22}{Board design DR engineer}{IDF}
-\cvdetail{Led formal design review process (DR) for over 20 PCBs, ensuring yield, DFM and system reliability.}
-\cvdetail{Led deep-dive root cause failure analysis (FA) investigations on complex systems and active boards in a live production environment.}
-\cvdetail{Recipient of the unit award of excellence (October '21).}
+\cvevent{10/2019-05/2022}{Board design DR engineer}{IDF}
+\cvdetail{Led formal design review process (DR) for over 20 PCBs ensuring yield, DFM and system reliability.}
+\cvdetail{Led hardware failures root cause analysis (FA) involving DC, digital and RF boards in a production environment.}
+\cvdetail{Recipient of the unit award of excellence (October 2021).}
 
 %---------------------------------------------------------------------------------------------------
 %	EDUCATION SECTION
 %---------------------------------------------------------------------------------------------------
 \cvsection{Education}
 
-\cvevent{10/2024 - Present}{Master's Degree, Electrical Engineering}{Technion, Haifa}
-\cvdetail{Thesis: Improving the noise performance of GMOS Gas sensors using the lock-in amplifier}
+\cvevent{05/2026-now}{RF and MW Engineering Course}{Interligent}
+\cvevent{10/2024-now}{Master's Degree, Electrical Engineering}{Technion, Haifa}
+\cvdetail{Thesis: Improving the noise performance of GMOS gas sensors using the lock-in amplifier}
 \cvdetail{Current GPA 87}
 \cvdetail{Third place in VLSI hackathon competition}
 
 \cvevent{10/2015-07/2019}{Bachelor's Degree, Electrical Engineering}{Tel-Aviv University}
 \cvdetail{GPA 91.8 (graduated with honors)}
-\cvdetail{3-time recipient of Dean's list.}
-\cvdetail{Research: Member of an academic research group exploring Private Information Retrieval (PIR) in cryptographic contexts.}
+\cvdetail{Three-time recipient of the Dean's list.}
+\cvdetail{Member of an academic research group exploring cryptographyc private information retrieval.}
 
 %---------------------------------------------------------------------------------------------------
 % Languages section
